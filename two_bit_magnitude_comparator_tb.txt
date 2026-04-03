@@ -1,0 +1,19 @@
+// Code your testbench here
+// or browse Examples
+module two_bit_magnitude_comparator_tb();
+  reg [1:0]a,b;
+  wire x,y,z;
+  integer i;
+  two_bit_magnitude_comparator dut(a,b,x,y,z);
+  initial begin 
+     $dumpfile("wave.vcd"); 
+  $dumpvars(0);      
+    $display("  data  |  comparasion output");
+    for (i=0;i<=15;i=i+1)begin
+      {a,b}=i;
+    #5;
+      $display("  %b  |  %b ",{a,b},{x,y,z});
+    end
+    $finish;
+  end
+endmodule
